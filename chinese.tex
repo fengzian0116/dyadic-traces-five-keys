@@ -1,0 +1,313 @@
+\begin{abstract}从等差数列中截取一段，给每个位置配上一个标签和五个候选键，便得到一条迹。对充分大的 \(n\) 和任意 \(N\ge n\)，我们构造两个有限迹族，覆盖首项与公差均不超过 \(N\)、公差落在 \([2^{144n^{40}},2^{144(n+1)^{40}})\) 内的等差数列。每条迹有 \(36n^{40}\) 个位置，每个键在同一条迹中至多出现两次。构造先从相邻的两段中选出能量尾部几乎不变的一段。若有标签在不超过 \(n^{10}\) 的距离内重复，中间一段能量就可以用二次多项式逼近，即使取小数部分时发生了跨整数跳跃，误差仍然可控。两种情形的重数上界都来自同一个三点凸性估计。\end{abstract}
+
+\section{标签、键与覆盖定理}
+
+记 \(\mathbb N=\{0,1,\ldots\}\)，\([k]=\{0,\ldots,k-1\}\)，实数 \(t\) 的小数部分为 \(\{t\}=t-\lfloor t\rfloor\)。先定义所有尺度共用的标签。对 \(i\in\mathbb N\)，令
+\[
+\begin{aligned}
+ B_i&=2^{144i^{10}}, & L_i&=(i^4)!, & Q_i&=L_i B_i,\\
+ T_i&=2^i, & A_i&=16384i^9, & w_i&=2^{8192i^9}.
+\end{aligned}
+\]
+定义中心化坐标及一段坐标的能量为
+\[
+ y_i(x)=\{x/B_i\}-\tfrac12,\qquad
+ E_{[v,H)}(x)=\sum_{v\le i<H}w_i y_i(x)^2,\qquad
+ E_H(x)=E_{[0,H)}(x).
+\]
+特别地，\(-1/2\le y_i(x)<1/2\)。对 \(x\in\mathbb N\)，在坐标 \(i\) 处记录两项信息。第一项是整数
+\[
+ U_i(x)=\left\lfloor L_iT_i\{x/Q_i\}\right\rfloor .
+\]
+第二项为向量 \(V_i(y)\)，其分量是下列不等式的真假值
+\[
+ \frac{m}{2^\alpha T_i}\le y+\tfrac12,\qquad
+ 1-\frac{m}{2^\alpha T_i}\le y+\tfrac12
+ \qquad(0\le\alpha\le A_i,\ 0\le m\le 2T_i)
+\]
+其中 \((\alpha,m)\) 遍历所示范围内的整数对。坐标 \(i\) 的记录为 \(g_i(x)=(U_i(x),V_i(y_i(x)))\)。对每个实际出现的序列 \(G(x)=(g_i(x))_{i\ge0}\)，固定选取一个有该序列的自然数，记作 \(\ell(x)\)。这样选取的标签满足
+\begin{equation}\label{fvzh:labels}
+ \ell(x)=\ell(x')\quad\Longleftrightarrow\quad
+ \forall i\ge0,\quad g_i(x)=g_i(x').
+\end{equation}
+这是因为 \(G(\ell(x))=G(x)\)，且代表元的选取只取决于该序列。
+
+固定单射编码 \(\kappa\)，将 \(\mathbb N\times\mathbb Z\) 编入 \(\mathbb N\)。截断到 \(H\) 时，记 \(x\) 的键为 \(K_H(x)\)。对于标签 \(l\) 和中心 \(z\in\mathbb Z\)，还要用到一个候选键集合。这两者分别定义为
+\[
+ K_H(x)=\kappa(\ell(x),\lfloor E_H(x)\rfloor),\qquad
+ C(l,z)=\{\kappa(l,t):t\in\mathbb Z,\ |t-z|\le2\}.
+\]
+
+\subsection{两类迹}
+
+固定尺度 \(n\)，简记
+\[
+\begin{aligned}
+ k&=36n^{40}, & s&=n^{10}, & c&=n^3,\\
+ u&=(n+1)^4, & h=h_n&=u+256, & W_n&=2^{5\,000\,000n^{36}}.
+\end{aligned}
+\]
+记 \(S_n=B_{n^4}=2^{144n^{40}}\)，于是 \(S_{n+1}=B_u\)。一条迹是三元组 \((j,l,C)\) 的有限集合，三元组依次记录位置、自然数标签和由自然数键组成的有限集。给定 \(b,d\in\mathbb N\)，写 \(x_j=b+jd\)。对定义在 \(\mathbb N\) 上的实值函数 \(P\)，令
+\[
+ \mathcal U_n(b,d,P)=
+ \bigl\{(j,\ell(x_j),C(\ell(x_j),\lfloor P(j)\rfloor)):j\in[k]\bigr\}.
+\]
+下述两类迹都要求存在表示 \(U=\mathcal U_n(b,d,P)\)，并且尾部的坐标记录在这一段上恒定，即
+\begin{equation}\label{fvzh:flat}
+ g_i(x_j)=g_i(b)\qquad (i\ge h,\ j\in[k]).
+\end{equation}
+\begin{enumerate}
+\item 对于\emph{正则迹}，要求上述表示满足 \(d<S_{n+1}\)，且任意 \(j,j'\in[k]\) 若有 \(0<j'-j\le s\)，则 \(\ell(x_j)\ne\ell(x_{j'})\)。还要求存在整数 \(t\) 使得
+\[
+ P(j)=t+E_h(x_j)\qquad(j\in[k]).
+\]
+\item 对于\emph{第二类迹}，要求上述表示中存在实数 \(\alpha,\beta,\gamma\) 使得
+\[
+\begin{aligned}
+ P(j)&=E_c(x_j)+\alpha+\beta j+\gamma j^2 &&(j\in[k]),\\
+ |P(j)-P(j')|&\le h W_n &&(j,j'\in[k]).
+\end{aligned}
+\]
+\end{enumerate}
+在构造中，短距离的标签重复将产生第二类迹。第二类迹的定义本身对表示中的标签重复与公差均无额外要求。
+
+\subsection{覆盖与重数}
+
+对 \(d\ge1\) 令 \(\lambda(d)=1+\lfloor\tfrac12\log_2 d\rfloor\)。若对每个 \((j,l,C)\in U\)，都存在 \(r\in[\lambda(d)]\) 使得
+\[
+ \ell(a+rd)=l,\qquad K_H(a+rd)\in C,
+\]
+则称等差数列 \(a+rd\) 在截断到 \(H\) 时\emph{覆盖} \(U\)。这里 \(r\) 无须等于 \(j\)。键 \(v\) 在 \(U\) 中的重数，是 \(U\) 中候选集包含 \(v\) 的三元组数目。
+
+\begin{theorem}\label{fvzh:main}
+对充分大的 \(n\) 和任意自然数 \(N\ge n\)，存在有限迹族 \(\mathcal R,\mathcal A\)，满足下列性质。
+\begin{enumerate}
+\item 每条 \(U\in\mathcal R\cup\mathcal A\) 都非空，恰含 \(k\) 个三元组。每个候选集非空且至多含五个键。任一键在 \(U\) 中的重数至多为二。
+\item \(\mathcal R\) 的成员都是正则迹，\(\mathcal A\) 的成员都属于第二类。
+\item 对任意 \(a,d\in\mathbb N\)，若 \(a,d\le N\) 且 \(S_n\le d<S_{n+1}\)，则等差数列 \(a+rd\) 在截断到 \(h_N\) 时覆盖某条 \(U\in\mathcal R\cup\mathcal A\)。
+\end{enumerate}
+\end{theorem}
+
+上界 \(N\) 分别约束 \(a\) 和 \(d\)。构造将对整条迹统一选取 \(e\in\{0,k\}\)，使用连续的指标 \(r=e+j\)，其中某些 \(a+rd\) 可以超过 \(N\)。
+
+\section{选取尾部变化小的一段}
+
+先选好尺度，再固定 \(N\)。取充分大的 \(n\ge2\)，使得
+\begin{equation}\label{fvzh:sizes}
+ h\le 2n^4,\qquad 4k<2^c,\qquad
+ 9+c\,2^{8192n^{27}}<2^{2432n^{36}}.
+\end{equation}
+这些条件最终同时成立。事实上，\(h/n^4\to1\)，\(\log_2(4k)=\log_2 144+40\log_2 n=o(n^3)\)，最后一个不等式的左端取以二为底的对数后至多为 \(8192n^{27}+\log_2(9+c)=o(n^{36})\)。由此得到
+\begin{equation}\label{fvzh:mass}
+ M:=\sum_{i<c}w_i\le c\,2^{8192n^{27}},\qquad
+ w_i\le 2^{4\,194\,304n^{36}}\le W_n\quad(i<h),
+\end{equation}
+这里用到了 \(8192\cdot2^9=4\,194\,304\)。当 \(i\ge c\) 时，还有 \(T_i>4k\)。对这样的 \(i\)，由于 \(i^4\ge n^{12}\ge s\)，每个满足 \(1\le r\le s\) 的整数都整除 \(L_i\)。
+
+\begin{lemma}\label{fvzh:tail}
+给定 \(a\in\mathbb N\) 及 \(S_n\le d<S_{n+1}\)，可选取 \(e\in\{0,k\}\)，使得 \(b=a+ed\)、\(x_j=b+jd\) 满足 \eqref{fvzh:flat}，且
+\begin{equation}\label{fvzh:tailerror}
+ |E_{[h,H)}(x_j)-E_{[h,H)}(b)|\le\tfrac14
+ \qquad(H\ge h,\ j\in[k]).
+\end{equation}
+\end{lemma}
+\begin{proof}
+令 \(F=B_{u+1}\)。当 \(i\ge v\) 时，由 \(v^{10}\le v i^9\) 得 \(i^{10}-v^{10}\ge(i-v)i^9\)。因此
+\[
+ F/B_u\ge 2^{144(u+1)^9}\ge 2^c>4k,\qquad 2kd<F.
+\]
+将非负半轴分成半开区间 \([mF,(m+1)F)\)。若 \(a\) 与 \(a+kd\) 在同一区间，取 \(e=0\)。否则 \(a+kd\) 位于下一个区间，由 \(a+2kd<a+F\) 知 \(a+2kd\) 也在这个区间，此时取 \(e=k\)。两种情形下所有 \(x_j\)（\(j\in[k]\)）都落在同一区间。
+
+对所有 \(i\ge h=u+256\)，有
+\[
+ 144\bigl(i^{10}-(u+1)^{10}\bigr)
+ \ge144\cdot255\, i^9\ge A_i+i .
+\]
+因而 \((2^{A_i}T_i)F\mid B_i\)，且 \((L_iT_i)F\mid Q_i\)。对满足 \(RF\mid D\) 的正整数 \(D,R\)，恒等式
+\[
+ \left\lfloor R\{x/D\}\right\rfloor
+ =\left\lfloor\frac{x}{D/R}\right\rfloor
+    -R\left\lfloor\frac{x}{D}\right\rfloor
+\]
+右端的两处取整在所选区间上都恒定，因为 \(D/R\) 和 \(D\) 都是 \(F\) 的倍数。取 \((D,R)=(Q_i,L_iT_i)\) 得到 \(U_i\) 恒定。再取 \((D,R)=(B_i,2^{A_i}T_i)\)，则 \(V_i\) 的每个比较结果都恒定，因为阈值均为 \(1/R\) 的整数倍，且比较包含等号。这就证明了 \eqref{fvzh:flat}。
+
+又因 \(\lfloor x_j/B_i\rfloor=\lfloor b/B_i\rfloor\)，两个中心化坐标之差为 \(jd/B_i\)，而它们的和的绝对值至多为一。对 \(i\ge h\) 有 \(w_i2^{i+4}\le 2^{A_i}T_i\)，从而
+\[
+ w_i|y_i(x_j)^2-y_i(b)^2|
+ \le w_i jd/B_i \le w_i F/B_i\le 2^{-i-4}.
+\]
+由于 \(\sum_{i\ge0}2^{-i-4}=1/8\)，求和即得 \eqref{fvzh:tailerror}。
+\end{proof}
+
+\section{由重复标签得到二次逼近}
+
+定义 \(U_i\) 的等长小区间给出一个模一意义下的小增量。该增量可能在中心化区间的两端引起跳跃，而 \(V_i\) 的比较恰好在两端附近提供了更精细的控制。
+
+\begin{lemma}\label{fvzh:cells}
+设 \(y,y'\in[-1/2,1/2)\) 且 \(V_i(y)=V_i(y')\)。记 \(\delta(y)=1/2-|y|\)，则
+\[
+ |y-y'|<1/T_i,\qquad
+ |y-y'|\le 2^{-A_i}+\delta(y)/T_i .
+\]
+\end{lemma}
+\begin{proof}
+写 \(A=A_i\)、\(T=T_i\)。取 \(\alpha=0\) 的比较就能确定 \(\lfloor T(y+1/2)\rfloor\)，故有第一条界。选取满足 \(2^\alpha\delta(y)\ge1\) 的最小 \(\alpha\in[0,A]\cap\mathbb Z\)，若不存在则取 \(\alpha=A\)。无论哪种情形都有 \(2^\alpha\delta(y)<2\)。令 \(D=2^\alpha T\)。
+
+若 \(y\le0\)，则 \(D(y+1/2)\in[0,2T)\)。在整数 \(0,\ldots,2T\) 中，选取该数的下取整值和紧随其后的整数作为比较阈值，就能断定 \(D(y'+1/2)\) 位于同一半开单位区间。若 \(y>0\)，则 \(D(y-1/2)\in(-2T,0)\)。反射后的阈值对应于与整数 \(-2T,\ldots,0\) 的比较，故 \(D(y'-1/2)\) 也位于相同的半开单位区间内。因此 \(|y-y'|<1/D\)。若选定的尺度满足 \(2^\alpha\delta(y)\ge1\)，则 \(1/D\le\delta(y)/T\)。否则 \(1/D\le2^{-A}\)。
+\end{proof}
+
+\subsection{小增量与端点误差}
+
+\begin{lemma}\label{fvzh:quadratic}
+设 \(x_j=b+jd\)。若存在 \(1\le r\le s\) 及 \(j_0,j_0+r\in[k]\) 使 \(\ell(x_{j_0+r})=\ell(x_{j_0})\)，则存在次数至多为二的实多项式 \(Q\)，使对每个 \(j\in[k]\) 都有
+\[
+ 0\le Q(j)\le\sum_{c\le i<h}w_i,\qquad
+ |Q(j)-E_{[c,h)}(x_j)|\le\tfrac14 .
+\]
+\end{lemma}
+\begin{proof}
+固定 \(c\le i<h\)，写 \(Y_j=y_i(x_j)\)，并令
+\[
+ v=\{x_{j_0+r}/Q_i\}-\{x_{j_0}/Q_i\},\qquad
+ \omega_i=(L_i/r)v .
+\]
+两位置处的 \(U_i\) 相同，故 \(|v|<1/(L_iT_i)\)。又有 \(v-rd/Q_i\in\mathbb Z\)，且 \(r\mid L_i\)。乘以 \(L_i/r\) 即得
+\[
+ \omega_i-d/B_i\in\mathbb Z,\qquad
+ |\omega_i|<1/(rT_i),\qquad k|\omega_i|<1/4 .
+\]
+因而对每个 \(j\in[k]\)，\(Z_j=Y_0+j\omega_i\) 与 \(Y_j\) 相差一个整数，且 \(|Z_j|<3/4\)。由引理~\ref{fvzh:cells}，\(|Y_{j_0+r}-Y_{j_0}|<1/T_i\)。这个差与 \(r\omega_i\) 模一同余，后者的绝对值同样小于 \(1/T_i\)。由于 \(2/T_i<1\)，二者相等。于是同一引理的精细估计给出
+\begin{equation}\label{fvzh:increment}
+ r|\omega_i|\le 2^{-A_i}+\delta(Y_{j_0})/T_i .
+\end{equation}
+
+若 \(\delta(Y_{j_0})>k|\omega_i|\)，则所有 \(Y_{j_0}+(j-j_0)\omega_i\) 都落在 \((-1/2,1/2)\) 内，且与 \(Y_j\) 模一同余，故恰等于 \(Y_j\)。其中令 \(j=0\)，可知整段上都有 \(Z_j=Y_j\)。
+
+在其余情形下，由 \eqref{fvzh:increment} 得
+\[
+ |\omega_i|\le 2^{-A_i}+(k/T_i)|\omega_i|
+ \le 2^{-A_i}+\tfrac12|\omega_i|,\qquad
+ |\omega_i|\le2\cdot2^{-A_i}.
+\]
+当 \(Z_j\ne Y_j\) 时，由 \(|Z_j|<3/4\) 和 \(|Y_j|\le1/2\) 知二者相差 \(1\) 或 \(-1\)。此时 \(|Z_j|\ge1/2\)，从 \(Z_j\) 向零的方向移动一个单位便得到 \(Y_j\)。因此
+\[
+ |Z_j^2-Y_j^2|=2|Z_j|-1
+ \le 2k|\omega_i|\le 4k\,2^{-A_i}.
+\]
+最后一个上界适用于所有情形，包括正好落在端点的情形。
+
+现在取 \(Q(j)=\sum_{c\le i<h} w_i(y_i(b)+j\omega_i)^2\)。由 \(|Z_j|<3/4\) 即得其取值范围。对 \(i\ge c\)，由 \(4k<2^i\) 和 \(8192i^9+2i+4\le A_i\) 得
+\[
+ 4k w_i\,2^{-A_i}\le 2^{i+8192i^9-A_i}\le2^{-i-4}.
+\]
+将这些误差求和即得所需逼近。
+\end{proof}
+
+\subsection{逼近完整能量}
+
+任取 \(H\ge h\)，采用引理~\ref{fvzh:tail} 选出的一段。令 \(t=\lfloor E_{[h,H)}(b)\rfloor\)。若任意两个标签相同的不同位置间距都大于 \(s\)，就取 \(P(j)=t+E_h(x_j)\)，从而得到正则迹。若有这样的重复，则取
+\[
+ P(j)=t+E_c(x_j)+Q(j)
+\]
+其中 \(Q\) 由引理~\ref{fvzh:quadratic} 给出。此时由 \eqref{fvzh:mass} 可知 \(0\le P(j)-t\le\sum_{i<h}w_i\le hW_n\)。所有值落在同一个长度为 \(hW_n\) 的区间中，故满足所需的振幅界。将 \(t\) 并入多项式常数项，就得到第二类迹。
+
+用 \(t\) 代替 \(b\) 处的尾部能量产生小于一的误差。由 \eqref{fvzh:tailerror}，尾部能量沿这一段的变化至多为 \(1/4\)。中间坐标在第二种情形下贡献至多 \(1/4\) 的误差，在第一种情形下没有误差。因此两种情形下均有
+\begin{equation}\label{fvzh:fit}
+ |E_H(x_j)-P(j)|<1+\tfrac14+\tfrac14=\tfrac32<2
+ \qquad(j\in[k]).
+\end{equation}
+
+\section{重数的三点估计}
+
+\subsection{选取具有足够大曲率的坐标}
+
+\begin{lemma}\label{fvzh:dominant}
+对 \(S_n\le d<S_{n+1}\)，存在指标 \(i_*\in[c,h)\)，使 \(\sigma=d/B_{i_*}\) 满足
+\[
+ k\sigma<\tfrac12,\qquad w_{i_*}\sigma^2>9+M .
+\]
+\end{lemma}
+\begin{proof}
+\(B_i\) 严格递增，因此存在整数 \(m\) 满足 \(n^4\le m<u\) 和 \(B_m\le d<B_{m+1}\)。取 \(i_*=m+2\)，于是 \(c\le i_*\le u+1<h\)。引理~\ref{fvzh:tail} 中的间隔估计给出 \(B_{i_*}/B_{m+1}\ge 2^{144i_*^9}\ge2^c>4k\)，故第一条不等式成立。另一方面，
+\[
+ i_*^{10}-m^{10}=(i_*-m)\sum_{\nu=0}^{9}i_*^{9-\nu}m^\nu
+ \le 20 i_*^9 .
+\]
+利用 \(d\ge B_m\)，可得
+\[
+\begin{aligned}
+ \log_2(w_{i_*}\sigma^2)
+ &\ge8192 i_*^9-288(i_*^{10}-m^{10})\\
+ &\ge (8192-288\cdot20)i_*^9
+ =2432 i_*^9\ge2432 n^{36}.
+\end{aligned}
+\]
+再由 \eqref{fvzh:sizes} 与 \eqref{fvzh:mass} 即得第二条不等式。
+\end{proof}
+
+\subsection{三个位置无法共用一个键}
+
+\begin{lemma}\label{fvzh:two}
+设 \(S_n\le d<S_{n+1}\)，\(H\ge h\)，\(x_j=b+jd\)，且对 \(j\in[k]\) 有 \(|E_H(x_j)-P(j)|<2\)。则每个键在 \(\mathcal U_n(b,d,P)\) 中的重数至多为二。
+\end{lemma}
+\begin{proof}
+设某个键出现在位置 \(j_1<j_2<j_3\)。由 \(\kappa\) 的单射性，三个位置的标签相同，且存在同一个整数 \(z\) 使 \(|\lfloor P(j_\nu)\rfloor-z|\le2\) 对 \(\nu=1,2,3\) 成立。因此 \(z-2\le P(j_\nu)<z+3\)。扣除介于零和 \(M\) 之间的低位能量，便有
+\begin{equation}\label{fvzh:band}
+ \begin{aligned}
+ z-4&<E_H(x_{j_\nu})<z+5,\\
+ z-4-M&<D_\nu:=E_{[c,H)}(x_{j_\nu})<z+5 .
+ \end{aligned}
+\end{equation}
+
+记 \(p=j_2-j_1\)，\(q=j_3-j_2\)。对每个 \(c\le i<H\)，令
+\[
+ X_i=y_i(x_{j_1}),\qquad Y_i=y_i(x_{j_2}),\qquad Z_i=y_i(x_{j_3}).
+\]
+由 \eqref{fvzh:labels} 和引理~\ref{fvzh:cells}，三者两两之差的绝对值均小于 \(1/T_i<1/(2k)\)。又因 \(y_i(x_j)\) 与 \(b/B_i-1/2+j d/B_i\) 模一同余，故
+\[
+ (p+q)(Y_i-X_i)-p(Z_i-X_i)
+\]
+是整数。其绝对值小于 \((2p+q)/(2k)<1\)，故该整数为零。于是 \(qX_i+pZ_i=(p+q)Y_i\)。在引理~\ref{fvzh:dominant} 给出的坐标 \(i=i_*\) 处，\(Z_{i_*}-X_{i_*}\) 与 \((p+q)\sigma\) 模一同余。二者绝对值均小于 \(1/2\)，故相等。由此可得
+\[
+ Y_{i_*}-X_{i_*}=p\sigma,\qquad Z_{i_*}-Y_{i_*}=q\sigma .
+\]
+
+展开平方并利用 \(qX_i+pZ_i=(p+q)Y_i\)，可以把能量之差写成一组非负项的和。仅保留 \(i_*\) 处的项就得到
+\[
+\begin{aligned}
+ qD_1+pD_3-(p+q)D_2
+ &=\sum_{c\le i<H}w_i\bigl(q(X_i-Y_i)^2+p(Z_i-Y_i)^2\bigr)\\
+ &\ge w_{i_*}pq(p+q)\sigma^2\\
+ &>(p+q)(9+M),
+\end{aligned}
+\]
+其中用到了 \(pq\ge1\)。然而，由 \eqref{fvzh:band} 可知同一表达式严格小于 \((p+q)((z+5)-(z-4-M))=(p+q)(9+M)\)，矛盾。引理得证。
+\end{proof}
+
+\section{从一条等差数列到有限迹族}
+
+\begin{proof}[定理~\ref{fvzh:main} 的证明]
+固定满足 \eqref{fvzh:sizes} 的尺度 \(n\)，其中 \(n\ge2\)。对任意 \(N\ge n\)，取 \(H=h_N\ge h\)。给定满足条件的 \((a,d)\)，采用引理~\ref{fvzh:tail} 的偏移量 \(e\) 及满足 \eqref{fvzh:fit} 的函数 \(P\)。所得的迹 \(U=\mathcal U_n(a+ed,d,P)\) 属于所需的两类之一。各三元组的第一分量互不相同，因此恰有 \(k>0\) 个三元组。由 \(\kappa\) 的单射性，每个三元组恰有五个候选键。重数上界由引理~\ref{fvzh:two} 给出。
+
+两个实数之差的绝对值若小于二，则下取整后至多相差二，因为取整后相差至少三会迫使原来的距离大于二。故由 \eqref{fvzh:fit} 得
+\[
+ K_H(x_j)\in C(\ell(x_j),\lfloor P(j)\rfloor),\qquad x_j=a+(e+j)d.
+\]
+由 \(d\ge 2^{144n^{40}}\) 可知 \(\tfrac12\log_2 d\ge72n^{40}=2k\)，从而 \(e+j<2k\le\lambda(d)\)。因此取 \(r=e+j\) 即可覆盖位置 \(j\) 的三元组，标签和键的条件同时满足。
+
+最后考虑有限集合
+\[
+ I=\{(a,d)\in\mathbb N^2:a,d\le N,\ S_n\le d<S_{n+1}\}.
+\]
+对每个 \(I\) 中的数对选取一条上述的迹 \(U\)，所有选出的迹组成集合 \(\mathcal T\)。取 \(\mathcal T\) 中全部正则迹构成 \(\mathcal R\)，取 \(\mathcal T\) 中全部第二类迹构成 \(\mathcal A\)。无论两类是否相交，二者的并集都是 \(\mathcal T\)。定理的全部结论由此成立，也包括 \(I=\varnothing\) 的情形。
+\end{proof}
+
+\clearpage
+\subsection{与形式化证明的对应}
+
+在附录文件 \texttt{Proof.lean} 中，标签 \(\ell\) 的代表元由 \texttt{Function.invFun} 作用于坐标记录序列来选取，\(\kappa\) 则使用数对的 \texttt{Encodable.encode}。所需的性质分别见 \texttt{PM187.label\_eq} 和 \texttt{PM187.keyOf\_inj}。在命名空间 \texttt{PM187} 中，\texttt{flat\_tail} 和 \texttt{approx} 分别给出区段的选取以及误差小于二的两种逼近。\texttt{dominating} 给出 \(i_*\)，\texttt{trace\_shape} 利用三点估计控制重数。随后，\texttt{trace\_families} 将对单条数列成立的 \texttt{select\_trace} 应用于有限集合 \(I\)。附录的入口定理 \texttt{main\_result} 在陈述中展开定义，直接应用 \texttt{PM187.trace\_families}。特别地，\(n\) 的起始阈值对所有 \(N\) 一致。
+
+\section*{相关文献}
+本文的多尺度着色方法借鉴了下列预印本中的有限构造。本文已给出上述命题所需的记号与估计。
+
+\noindent OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026}{\emph{Quantitative Superexponential Bounds for van der Waerden Numbers}}. Preprint, 23 September 2026.

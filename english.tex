@@ -1,0 +1,314 @@
+\begin{abstract}We encode a block of an arithmetic progression by a label and five candidate keys at each position. For every sufficiently large \(n\) and every \(N\ge n\), two finite families of such traces cover the progressions with initial term and difference at most \(N\) and difference in \([2^{144n^{40}},2^{144(n+1)^{40}})\). A trace has \(36n^{40}\) positions, and each key occurs at most twice within it. One of two consecutive blocks has a nearly constant energy tail. If a label repeats at distance at most \(n^{10}\), a second part of the energy admits a quadratic approximation even across jumps of the fractional-part function. A three-point convexity estimate gives the multiplicity bound in both cases.\end{abstract}
+
+\section{Labels, keys and the covering theorem}
+
+Write \(\mathbb N=\{0,1,\ldots\}\), \([k]=\{0,\ldots,k-1\}\), and \(\{t\}=t-\lfloor t\rfloor\) for real \(t\). We first define a label common to all scales. For \(i\in\mathbb N\) set
+\[
+\begin{aligned}
+ B_i&=2^{144i^{10}}, & L_i&=(i^4)!, & Q_i&=L_i B_i,\\
+ T_i&=2^i, & A_i&=16384i^9, & w_i&=2^{8192i^9}.
+\end{aligned}
+\]
+The centered coordinate and the energy of a range of coordinates are
+\[
+ y_i(x)=\{x/B_i\}-\tfrac12,\qquad
+ E_{[v,H)}(x)=\sum_{v\le i<H}w_i y_i(x)^2,\qquad
+ E_H(x)=E_{[0,H)}(x).
+\]
+In particular, \(-1/2\le y_i(x)<1/2\). We record two pieces of information about \(x\in\mathbb N\) at coordinate \(i\). The first is the integer
+\[
+ U_i(x)=\left\lfloor L_iT_i\{x/Q_i\}\right\rfloor .
+\]
+For the second, let \(V_i(y)\) be the vector of truth values of the two inequalities
+\[
+ \frac{m}{2^\alpha T_i}\le y+\tfrac12,\qquad
+ 1-\frac{m}{2^\alpha T_i}\le y+\tfrac12
+ \qquad(0\le\alpha\le A_i,\ 0\le m\le 2T_i)
+\]
+for all indicated integer pairs \((\alpha,m)\). The record at coordinate \(i\) is \(g_i(x)=(U_i(x),V_i(y_i(x)))\). For each attained profile \(G(x)=(g_i(x))_{i\ge0}\), fix one natural number with that profile and denote it by \(\ell(x)\). This choice has the exact property
+\begin{equation}\label{fven:labels}
+ \ell(x)=\ell(x')\quad\Longleftrightarrow\quad
+ \forall i\ge0,\quad g_i(x)=g_i(x').
+\end{equation}
+Indeed, \(G(\ell(x))=G(x)\), and the choice depends only on the profile.
+
+Fix an injective encoding \(\kappa\) of \(\mathbb N\times\mathbb Z\) into \(\mathbb N\). At cutoff \(H\), the key of \(x\) is \(K_H(x)\). For a label \(l\) and a center \(z\in\mathbb Z\) we also use a set of candidate keys. Define both by
+\[
+ K_H(x)=\kappa(\ell(x),\lfloor E_H(x)\rfloor),\qquad
+ C(l,z)=\{\kappa(l,t):t\in\mathbb Z,\ |t-z|\le2\}.
+\]
+
+\subsection{Two classes of traces}
+
+Fix a scale \(n\) and abbreviate
+\[
+\begin{aligned}
+ k&=36n^{40}, & s&=n^{10}, & c&=n^3,\\
+ u&=(n+1)^4, & h=h_n&=u+256, & W_n&=2^{5\,000\,000n^{36}}.
+\end{aligned}
+\]
+Write \(S_n=B_{n^4}=2^{144n^{40}}\), so \(S_{n+1}=B_u\). A trace is a finite set of triples \((j,l,C)\), each consisting of a position, a natural number label and a finite set of natural number keys. For \(b,d\in\mathbb N\), put \(x_j=b+jd\). Given a real function \(P\) on \(\mathbb N\), define
+\[
+ \mathcal U_n(b,d,P)=
+ \bigl\{(j,\ell(x_j),C(\ell(x_j),\lfloor P(j)\rfloor)):j\in[k]\bigr\}.
+\]
+Each of the following classes requires a representation \(U=\mathcal U_n(b,d,P)\) with a constant tail of coordinate records, meaning
+\begin{equation}\label{fven:flat}
+ g_i(x_j)=g_i(b)\qquad (i\ge h,\ j\in[k]).
+\end{equation}
+\begin{enumerate}
+\item A \emph{regular trace} has such a representation with \(d<S_{n+1}\), with \(\ell(x_j)\ne\ell(x_{j'})\) whenever \(j,j'\in[k]\) and \(0<j'-j\le s\), and with an integer \(t\) such that
+\[
+ P(j)=t+E_h(x_j)\qquad(j\in[k]).
+\]
+\item A \emph{trace of the second class} has such a representation with real coefficients \(\alpha,\beta,\gamma\) satisfying
+\[
+\begin{aligned}
+ P(j)&=E_c(x_j)+\alpha+\beta j+\gamma j^2 &&(j\in[k]),\\
+ |P(j)-P(j')|&\le h W_n &&(j,j'\in[k]).
+\end{aligned}
+\]
+\end{enumerate}
+A short repetition will produce a trace of the second class. The definition of this class imposes no repetition or difference condition on its witness.
+
+\subsection{Coverage and multiplicity}
+
+For \(d\ge1\) put \(\lambda(d)=1+\lfloor\tfrac12\log_2 d\rfloor\). We say that the progression \(a+rd\) \emph{covers} \(U\) at cutoff \(H\) if for every \((j,l,C)\in U\) there is \(r\in[\lambda(d)]\) such that
+\[
+ \ell(a+rd)=l,\qquad K_H(a+rd)\in C,
+\]
+where \(r\) need not equal \(j\). The multiplicity of a key \(v\) in \(U\) is the number of triples of \(U\) whose candidate set contains \(v\).
+
+\begin{theorem}\label{fven:main}
+For every sufficiently large \(n\) and every natural number \(N\ge n\), there are finite families \(\mathcal R,\mathcal A\) of traces with the following properties.
+\begin{enumerate}
+\item Each \(U\in\mathcal R\cup\mathcal A\) is nonempty and has exactly \(k\) triples. Each candidate set is nonempty and has size at most five. Every key has multiplicity at most two in \(U\).
+\item Every member of \(\mathcal R\) is regular, and every member of \(\mathcal A\) belongs to the second class.
+\item For all \(a,d\in\mathbb N\) with \(a,d\le N\) and \(S_n\le d<S_{n+1}\), the progression \(a+rd\) covers some \(U\in\mathcal R\cup\mathcal A\) at cutoff \(h_N\).
+\end{enumerate}
+\end{theorem}
+
+The bound by \(N\) applies to \(a\) and \(d\) individually. The construction uses consecutive indices \(r=e+j\) with a single \(e\in\{0,k\}\) for the whole trace, even when some \(a+rd\) exceed \(N\).
+
+\section{Choosing a block with small tail variation}
+
+We make all size choices before fixing \(N\). Take \(n\ge2\) large enough that
+\begin{equation}\label{fven:sizes}
+ h\le 2n^4,\qquad 4k<2^c,\qquad
+ 9+c\,2^{8192n^{27}}<2^{2432n^{36}}.
+\end{equation}
+These conditions hold eventually since \(h/n^4\to1\), \(\log_2(4k)=\log_2 144+40\log_2 n=o(n^3)\), and the base-two logarithm of the left side of the last inequality is at most \(8192n^{27}+\log_2(9+c)=o(n^{36})\). It follows that
+\begin{equation}\label{fven:mass}
+ M:=\sum_{i<c}w_i\le c\,2^{8192n^{27}},\qquad
+ w_i\le 2^{4\,194\,304n^{36}}\le W_n\quad(i<h),
+\end{equation}
+using \(8192\cdot2^9=4\,194\,304\). Also \(T_i>4k\) for \(i\ge c\). Each \(1\le r\le s\) divides \(L_i\) for such \(i\), since \(i^4\ge n^{12}\ge s\).
+
+\begin{lemma}\label{fven:tail}
+Given \(a\in\mathbb N\) and \(S_n\le d<S_{n+1}\), one can choose \(e\in\{0,k\}\) so that \(b=a+ed\), \(x_j=b+jd\) satisfy \eqref{fven:flat} and
+\begin{equation}\label{fven:tailerror}
+ |E_{[h,H)}(x_j)-E_{[h,H)}(b)|\le\tfrac14
+ \qquad(H\ge h,\ j\in[k]).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(F=B_{u+1}\). For \(i\ge v\) we have \(i^{10}-v^{10}\ge(i-v)i^9\) because \(v^{10}\le v i^9\). Thus
+\[
+ F/B_u\ge 2^{144(u+1)^9}\ge 2^c>4k,\qquad 2kd<F.
+\]
+Partition the nonnegative axis into half-open intervals \([mF,(m+1)F)\). If \(a\) and \(a+kd\) lie in the same interval, take \(e=0\). Otherwise \(a+kd\) lies in the next interval. The inequality \(a+2kd<a+F\) puts \(a+2kd\) in that same interval. Take \(e=k\) in this case. In either case all the \(x_j\), \(j\in[k]\), lie in one interval.
+
+For every \(i\ge h=u+256\),
+\[
+ 144\bigl(i^{10}-(u+1)^{10}\bigr)
+ \ge144\cdot255\, i^9\ge A_i+i .
+\]
+Consequently \((2^{A_i}T_i)F\mid B_i\) and \((L_iT_i)F\mid Q_i\). Whenever \(D,R\) are positive integers with \(RF\mid D\), both floors on the right of
+\[
+ \left\lfloor R\{x/D\}\right\rfloor
+ =\left\lfloor\frac{x}{D/R}\right\rfloor
+    -R\left\lfloor\frac{x}{D}\right\rfloor
+\]
+are constant on the chosen interval, as \(D/R\) and \(D\) are multiples of \(F\). Taking \((D,R)=(Q_i,L_iT_i)\) proves constancy of \(U_i\). Taking \((D,R)=(B_i,2^{A_i}T_i)\) fixes every comparison in \(V_i\), since each threshold is an integer multiple of \(1/R\) and the comparisons include equality. This proves \eqref{fven:flat}.
+
+Since \(\lfloor x_j/B_i\rfloor=\lfloor b/B_i\rfloor\), the centered coordinates differ by \(jd/B_i\) and their sum has absolute value at most one. For \(i\ge h\) we have \(w_i2^{i+4}\le 2^{A_i}T_i\), so
+\[
+ w_i|y_i(x_j)^2-y_i(b)^2|
+ \le w_i jd/B_i \le w_i F/B_i\le 2^{-i-4}.
+\]
+Summing gives \eqref{fven:tailerror}, since \(\sum_{i\ge0}2^{-i-4}=1/8\).
+\end{proof}
+
+\section{Quadratic approximation from a repeated label}
+
+The uniform cells defining \(U_i\) will supply a small increment modulo one. The comparisons in \(V_i\) give finer control near the two endpoints of the centered interval, where that increment could cause a jump.
+
+\begin{lemma}\label{fven:cells}
+If \(y,y'\in[-1/2,1/2)\) and \(V_i(y)=V_i(y')\), then, with \(\delta(y)=1/2-|y|\),
+\[
+ |y-y'|<1/T_i,\qquad
+ |y-y'|\le 2^{-A_i}+\delta(y)/T_i .
+\]
+\end{lemma}
+\begin{proof}
+Write \(A=A_i\) and \(T=T_i\). The comparisons at \(\alpha=0\) determine \(\lfloor T(y+1/2)\rfloor\), giving the first bound. Choose the least \(\alpha\in[0,A]\cap\mathbb Z\) with \(2^\alpha\delta(y)\ge1\), taking \(\alpha=A\) if there is none. Then \(2^\alpha\delta(y)<2\). Set \(D=2^\alpha T\).
+
+If \(y\le0\), then \(D(y+1/2)\in[0,2T)\). Among the tests against \(0,\ldots,2T\), those at its floor and the next integer put \(D(y'+1/2)\) in the same half-open unit interval. If \(y>0\), then \(D(y-1/2)\in(-2T,0)\). The reflected tests compare this number to \(-2T,\ldots,0\), giving the same conclusion for \(D(y'-1/2)\). Hence \(|y-y'|<1/D\). When the chosen scale reaches \(2^\alpha\delta(y)\ge1\), we have \(1/D\le\delta(y)/T\). Otherwise \(1/D\le2^{-A}\).
+\end{proof}
+
+\subsection{A small increment and the endpoint error}
+
+\begin{lemma}\label{fven:quadratic}
+Suppose \(x_j=b+jd\) and \(\ell(x_{j_0+r})=\ell(x_{j_0})\) for some \(1\le r\le s\) and \(j_0,j_0+r\in[k]\). There is a real polynomial \(Q\) of degree at most two such that, for every \(j\in[k]\),
+\[
+ 0\le Q(j)\le\sum_{c\le i<h}w_i,\qquad
+ |Q(j)-E_{[c,h)}(x_j)|\le\tfrac14 .
+\]
+\end{lemma}
+\begin{proof}
+Fix \(c\le i<h\), put \(Y_j=y_i(x_j)\), and let
+\[
+ v=\{x_{j_0+r}/Q_i\}-\{x_{j_0}/Q_i\},\qquad
+ \omega_i=(L_i/r)v .
+\]
+Equality of \(U_i\) at the two positions gives \(|v|<1/(L_iT_i)\). Also \(v-rd/Q_i\in\mathbb Z\). Since \(r\mid L_i\), multiplication by \(L_i/r\) yields
+\[
+ \omega_i-d/B_i\in\mathbb Z,\qquad
+ |\omega_i|<1/(rT_i),\qquad k|\omega_i|<1/4 .
+\]
+Thus \(Z_j=Y_0+j\omega_i\) differs from \(Y_j\) by an integer and \(|Z_j|<3/4\) for all \(j\in[k]\). By Lemma~\ref{fven:cells}, \(|Y_{j_0+r}-Y_{j_0}|<1/T_i\). This difference is congruent modulo one to \(r\omega_i\), which also has absolute value less than \(1/T_i\). They must coincide, as \(2/T_i<1\). The finer bound of the same lemma therefore gives
+\begin{equation}\label{fven:increment}
+ r|\omega_i|\le 2^{-A_i}+\delta(Y_{j_0})/T_i .
+\end{equation}
+
+If \(\delta(Y_{j_0})>k|\omega_i|\), all numbers \(Y_{j_0}+(j-j_0)\omega_i\) lie in \((-1/2,1/2)\) and are congruent to \(Y_j\) modulo one. They therefore equal \(Y_j\). Taking \(j=0\) shows that \(Z_j=Y_j\) throughout the block.
+
+In the remaining case \eqref{fven:increment} gives
+\[
+ |\omega_i|\le 2^{-A_i}+(k/T_i)|\omega_i|
+ \le 2^{-A_i}+\tfrac12|\omega_i|,\qquad
+ |\omega_i|\le2\cdot2^{-A_i}.
+\]
+When \(Z_j\ne Y_j\), their difference is \(1\) or \(-1\), since \(|Z_j|<3/4\) and \(|Y_j|\le1/2\). In that event \(|Z_j|\ge1/2\) and \(Y_j\) is obtained by moving \(Z_j\) one unit toward zero. Thus
+\[
+ |Z_j^2-Y_j^2|=2|Z_j|-1
+ \le 2k|\omega_i|\le 4k\,2^{-A_i}.
+\]
+The last bound holds in all cases, including equality at an endpoint.
+
+Now take \(Q(j)=\sum_{c\le i<h} w_i(y_i(b)+j\omega_i)^2\). Its size bound follows from \(|Z_j|<3/4\). For \(i\ge c\), the inequalities \(4k<2^i\) and \(8192i^9+2i+4\le A_i\) imply
+\[
+ 4k w_i\,2^{-A_i}\le 2^{i+8192i^9-A_i}\le2^{-i-4}.
+\]
+Summing these errors proves the approximation.
+\end{proof}
+
+\subsection{Fitting the full energy}
+
+Fix any \(H\ge h\) and use the block of Lemma~\ref{fven:tail}. Set \(t=\lfloor E_{[h,H)}(b)\rfloor\). If there is no repeated label at a positive distance at most \(s\), use \(P(j)=t+E_h(x_j)\). This gives a regular trace. If there is such a repetition, use
+\[
+ P(j)=t+E_c(x_j)+Q(j)
+\]
+with \(Q\) from Lemma~\ref{fven:quadratic}. In this case \(0\le P(j)-t\le\sum_{i<h}w_i\le hW_n\) by \eqref{fven:mass}, so the oscillation bound follows by placing all values in one interval of length \(hW_n\). The constant \(t\) is absorbed into the constant coefficient of the polynomial, giving a trace of the second class.
+
+Replacing the tail energy at \(b\) by \(t\) incurs an error less than one. By \eqref{fven:tailerror}, the tail energy varies from its initial value by at most \(1/4\). The middle coordinates contribute an error of at most \(1/4\) in the second case and zero in the first. In both cases
+\begin{equation}\label{fven:fit}
+ |E_H(x_j)-P(j)|<1+\tfrac14+\tfrac14=\tfrac32<2
+ \qquad(j\in[k]).
+\end{equation}
+
+\section{A three-point bound for the multiplicity}
+
+\subsection{Locating a coordinate of large curvature}
+
+\begin{lemma}\label{fven:dominant}
+For \(S_n\le d<S_{n+1}\) there is an index \(i_*\in[c,h)\) for which \(\sigma=d/B_{i_*}\) satisfies
+\[
+ k\sigma<\tfrac12,\qquad w_{i_*}\sigma^2>9+M .
+\]
+\end{lemma}
+\begin{proof}
+By strict increase of \(B_i\), there is an \(m\) with \(n^4\le m<u\) and \(B_m\le d<B_{m+1}\). Take \(i_*=m+2\), so \(c\le i_*\le u+1<h\). The gap estimate used in Lemma~\ref{fven:tail} gives \(B_{i_*}/B_{m+1}\ge 2^{144i_*^9}\ge2^c>4k\), proving the first inequality. On the other hand,
+\[
+ i_*^{10}-m^{10}=(i_*-m)\sum_{\nu=0}^{9}i_*^{9-\nu}m^\nu
+ \le 20 i_*^9 .
+\]
+Using \(d\ge B_m\), we obtain
+\[
+\begin{aligned}
+ \log_2(w_{i_*}\sigma^2)
+ &\ge8192 i_*^9-288(i_*^{10}-m^{10})\\
+ &\ge (8192-288\cdot20)i_*^9
+ =2432 i_*^9\ge2432 n^{36}.
+\end{aligned}
+\]
+The second inequality follows from \eqref{fven:sizes} and \eqref{fven:mass}.
+\end{proof}
+
+\subsection{Three positions cannot share a key}
+
+\begin{lemma}\label{fven:two}
+Suppose \(S_n\le d<S_{n+1}\), \(H\ge h\), \(x_j=b+jd\), and \(|E_H(x_j)-P(j)|<2\) for \(j\in[k]\). Then every key in \(\mathcal U_n(b,d,P)\) has multiplicity at most two.
+\end{lemma}
+\begin{proof}
+Suppose a key occurs at positions \(j_1<j_2<j_3\). By injectivity of \(\kappa\), the three labels coincide and there is a single integer \(z\) with \(|\lfloor P(j_\nu)\rfloor-z|\le2\) for \(\nu=1,2,3\). Hence \(z-2\le P(j_\nu)<z+3\). Subtracting the low energy, which lies between zero and \(M\), gives
+\begin{equation}\label{fven:band}
+ \begin{aligned}
+ z-4&<E_H(x_{j_\nu})<z+5,\\
+ z-4-M&<D_\nu:=E_{[c,H)}(x_{j_\nu})<z+5 .
+ \end{aligned}
+\end{equation}
+
+Write \(p=j_2-j_1\), \(q=j_3-j_2\), and, for each \(c\le i<H\), put
+\[
+ X_i=y_i(x_{j_1}),\qquad Y_i=y_i(x_{j_2}),\qquad Z_i=y_i(x_{j_3}).
+\]
+By \eqref{fven:labels} and Lemma~\ref{fven:cells}, all pairwise differences have absolute value less than \(1/T_i<1/(2k)\). Because \(y_i(x_j)\) is congruent to \(b/B_i-1/2+j d/B_i\) modulo one, the number
+\[
+ (p+q)(Y_i-X_i)-p(Z_i-X_i)
+\]
+is an integer. Its absolute value is less than \((2p+q)/(2k)<1\), so it vanishes. In particular \(qX_i+pZ_i=(p+q)Y_i\). At \(i=i_*\) from Lemma~\ref{fven:dominant}, \(Z_{i_*}-X_{i_*}\) is congruent to \((p+q)\sigma\) modulo one. Both numbers have absolute value less than \(1/2\), so they are equal. It follows that
+\[
+ Y_{i_*}-X_{i_*}=p\sigma,\qquad Z_{i_*}-Y_{i_*}=q\sigma .
+\]
+
+Expanding the squares and using \(qX_i+pZ_i=(p+q)Y_i\) gives a sum of nonnegative terms. Keeping only the term at \(i_*\) gives
+\[
+\begin{aligned}
+ qD_1+pD_3-(p+q)D_2
+ &=\sum_{c\le i<H}w_i\bigl(q(X_i-Y_i)^2+p(Z_i-Y_i)^2\bigr)\\
+ &\ge w_{i_*}pq(p+q)\sigma^2\\
+ &>(p+q)(9+M),
+\end{aligned}
+\]
+since \(pq\ge1\). But \eqref{fven:band} gives a strict upper bound of \((p+q)((z+5)-(z-4-M))=(p+q)(9+M)\) for the same expression. This contradiction proves the lemma.
+\end{proof}
+
+\section{From a single progression to finite families}
+
+\begin{proof}[Proof of Theorem~\ref{fven:main}]
+Fix \(n\) satisfying \eqref{fven:sizes} with \(n\ge2\). For any \(N\ge n\), take \(H=h_N\ge h\). For an eligible \((a,d)\), use the offset \(e\) from Lemma~\ref{fven:tail} and the function \(P\) of \eqref{fven:fit}. The resulting trace \(U=\mathcal U_n(a+ed,d,P)\) is of one of the required classes. Its first coordinates distinguish its \(k>0\) triples, and injectivity of \(\kappa\) gives exactly five keys per triple. Lemma~\ref{fven:two} gives the multiplicity bound.
+
+If two real numbers differ by less than two, their floors differ by at most two, since a floor difference of at least three forces a distance greater than two. Hence \eqref{fven:fit} gives
+\[
+ K_H(x_j)\in C(\ell(x_j),\lfloor P(j)\rfloor),\qquad x_j=a+(e+j)d.
+\]
+Since \(d\ge 2^{144n^{40}}\), we have \(\tfrac12\log_2 d\ge72n^{40}=2k\), so \(e+j<2k\le\lambda(d)\). Thus \(r=e+j\) witnesses coverage of the triple at \(j\), with the correct label as well as the required key.
+
+Finally form the finite set of pairs
+\[
+ I=\{(a,d)\in\mathbb N^2:a,d\le N,\ S_n\le d<S_{n+1}\}.
+\]
+Choose one such \(U\) for each pair in \(I\) and let \(\mathcal T\) be the image of this choice. Take \(\mathcal R\) to consist of all regular traces in \(\mathcal T\), and \(\mathcal A\) of all traces in \(\mathcal T\) of the second class. Their union is \(\mathcal T\), whether or not the two classes overlap. This proves all assertions, including the case \(I=\varnothing\).
+\end{proof}
+
+\clearpage
+\subsection{Correspondence with the formal proof}
+\raggedright
+
+In the appendix file \texttt{Proof.lean}, the representative defining \(\ell\) is chosen by \texttt{Function.invFun} on the profile, and \(\kappa\) is \texttt{Encodable.encode} on pairs. The identities needed here are \texttt{PM187.label\_eq} and \texttt{PM187.keyOf\_inj}. Within the namespace \texttt{PM187}, the lemmas \texttt{flat\_tail} and \texttt{approx} give the block and the two alternatives for an approximation of error less than two. The lemma \texttt{dominating} supplies \(i_*\), and \texttt{trace\_shape} uses the three-point estimate to bound multiplicity. The single-progression statement \texttt{select\_trace} is then applied to the finite set \(I\) in \texttt{trace\_families}. The appendix entry \texttt{main\_result} unfolds the definitions in its statement and applies \texttt{PM187.trace\_families} directly. In particular, the threshold for \(n\) is uniform in \(N\).
+
+\section*{Related work}
+The multiscale approach to colouring progressions draws on the finite construction in the following preprint. All notation and estimates needed for the statement above are given here.
+
+\noindent OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026}{\emph{Quantitative Superexponential Bounds for van der Waerden Numbers}}. Preprint, 23 September 2026.
